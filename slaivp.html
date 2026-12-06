@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="si"><head><meta charset="utf-8"><title>SLAIVP</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);--bg:#f6f6fa;--pn:#fff;--pn2:#ecebf4;--bd:#dcdae8;--tx:#16151f;--mu:#6d6b85;--ac:#7c4dff;--ac2:#00a9f4}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0a0a0f;--pn:#15151d;--pn2:#1e1e29;--bd:#2a2a39;--tx:#f0eff8;--mu:#8f8da8}}
+:root[data-theme="dark"]{--bg:#0a0a0f;--pn:#15151d;--pn2:#1e1e29;--bd:#2a2a39;--tx:#f0eff8;--mu:#8f8da8}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:var(--bg);color:var(--tx);font-family:'Noto Sans Sinhala','Iskoola Pota',system-ui,sans-serif;font-size:14px}
+body::before{content:"";position:fixed;inset:0;background:radial-gradient(600px 300px at 15% -5%,rgba(124,77,255,.22),transparent),radial-gradient(500px 300px at 95% 105%,rgba(0,169,244,.18),transparent);pointer-events:none;animation:glow 12s ease-in-out infinite alternate}
+@keyframes glow{to{opacity:.55}}
+button,input,select,textarea{font:inherit;color:var(--tx)}
+.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;display:flex;align-items:center;gap:10px;padding:10px 14px;background:color-mix(in srgb,var(--bg) 80%,transparent);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-bottom:1px solid var(--bd)}
+.logo{width:38px;height:38px;border-radius:50%;flex:none;animation:pulse 3.4s ease-in-out infinite;box-shadow:0 4px 16px rgba(124,77,255,.5)}
+@keyframes pulse{50%{transform:scale(1.07) rotate(5deg)}}
+.brand{font-weight:800;letter-spacing:3px;font-size:18px;background:linear-gradient(90deg,var(--ac),var(--ac2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.tag{margin-left:auto;font-size:11px;color:var(--mu);border:1px solid var(--bd);padding:4px 10px;border-radius:20px}
+main{position:relative;z-index:1;max-width:900px;margin:0 auto;padding:14px 14px 230px}
+.empty{text-align:center;padding:50px 10px;color:var(--mu);animation:up .6s both}
+.empty .logo{width:84px;height:84px;margin:0 auto 14px;display:block}
+.empty h2{color:var(--tx);margin:0 0 6px;font-size:20px}
+@keyframes up{from{opacity:0;transform:translateY(16px)}}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px}
+.clip{background:var(--pn);border:1px solid var(--bd);border-radius:20px;overflow:hidden;animation:up .45s both}
+.clip .m{background:#000;display:grid;place-items:center}
+.clip .m canvas,.clip .m video,.clip .m img{width:100%;max-height:60vh;object-fit:contain;display:block}
+.clip .i{padding:10px 12px}
+.clip .p{color:var(--mu);font-size:12px;margin:0 0 8px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.pb{height:5px;border-radius:5px;background:var(--pn2);overflow:hidden;margin-bottom:6px}.pb i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--ac),var(--ac2));transition:width .25s}
+.tl{display:flex;height:22px;border-radius:7px;overflow:hidden;background:var(--pn2)}
+.seg{display:flex;align-items:center;justify-content:center;font-size:10px;color:#fff;border-right:2px solid rgba(255,255,255,.55);overflow:hidden;white-space:nowrap;animation:grow .6s both;transform-origin:left}
+@keyframes grow{from{transform:scaleX(0)}}
+.mk{display:flex;font-size:10px;color:var(--mu);margin:2px 0 8px}.mk span{overflow:hidden;white-space:nowrap}
+.acts{display:flex;gap:6px}.acts .b{flex:1}
+.b{border:0;border-radius:12px;padding:9px 12px;cursor:pointer;font-weight:700;background:linear-gradient(90deg,var(--ac),var(--ac2));color:#fff}
+.b.s{background:var(--pn2);color:var(--tx)}.b:disabled{opacity:.5}.b:active{transform:scale(.96)}
+.bar{position:fixed;z-index:30;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom,0px));max-width:860px;margin:0 auto;background:color-mix(in srgb,var(--pn) 92%,transparent);border:1px solid var(--bd);border-radius:26px;padding:10px;box-shadow:0 12px 40px rgba(0,0,0,.35);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
+.chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:8px}.chips:empty{display:none}
+.chip{position:relative;flex:none;width:54px;text-align:center;font-size:10px;color:var(--mu);animation:up .3s both}
+.chip img{width:54px;height:54px;border-radius:12px;object-fit:cover;display:block;border:2px solid var(--bd)}
+.chip button{position:absolute;top:-5px;right:-5px;width:18px;height:18px;border-radius:50%;border:0;background:#e5484d;color:#fff;font-size:10px;line-height:18px;padding:0}
+.chip span{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bar textarea{width:100%;border:0;background:transparent;resize:none;outline:0;min-height:44px;max-height:120px;padding:6px 8px;font-size:15px}
+.row{display:flex;align-items:center;gap:8px}
+.seg2{display:flex;background:var(--pn2);border-radius:20px;padding:3px}.seg2 button{border:0;background:transparent;padding:6px 12px;border-radius:16px;color:var(--mu);font-weight:700;cursor:pointer}.seg2 button.on{background:var(--pn);color:var(--tx);box-shadow:0 1px 4px rgba(0,0,0,.25)}
+.ic{width:40px;height:40px;border-radius:50%;border:1px solid var(--bd);background:var(--pn2);cursor:pointer;font-size:17px}
+.go{margin-left:auto;width:44px;height:44px;border-radius:50%;border:0;cursor:pointer;font-size:18px;color:#fff;background:linear-gradient(135deg,var(--ac),var(--ac2));box-shadow:0 4px 16px rgba(124,77,255,.55)}
+.go:disabled{opacity:.5}
+#st{font-size:12px;color:var(--mu);padding:0 8px 6px;min-height:0}#st:empty{display:none}
+.sheet{position:fixed;inset:0;z-index:40;background:rgba(0,0,0,.55);display:none;align-items:flex-end;justify-content:center}.sheet.on{display:flex}
+.sheet .in{width:100%;max-width:860px;max-height:86vh;overflow-y:auto;background:var(--pn);border-radius:26px 26px 0 0;padding:16px 16px calc(24px + env(safe-area-inset-bottom,0px));animation:sl .3s both}
+@keyframes sl{from{transform:translateY(60px);opacity:0}}
+.sheet h3{margin:14px 0 6px;font-size:13px;color:var(--mu);text-transform:uppercase;letter-spacing:.5px}
+.sheet .hd{display:flex;align-items:center;justify-content:space-between}.sheet .hd b{font-size:17px}
+.f{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.f label{display:block;font-size:12px;color:var(--mu);margin-bottom:3px}
+.f input[type=number],.f select,.sheet input[type=text],.sheet textarea,.sheet select{width:100%;padding:9px;border-radius:11px;border:1px solid var(--bd);background:var(--pn2)}
+.chr{display:grid;grid-template-columns:50px 1fr;gap:8px;align-items:start;margin-bottom:8px}
+.chr img{width:50px;height:50px;border-radius:12px;object-fit:cover}
+.chr .g{display:grid;grid-template-columns:1fr 1fr;gap:6px}.chr .g input{grid-column:1/3}
+.ln{display:flex;gap:6px;margin-bottom:6px}.ln select{width:96px;flex:none}.ln textarea{min-height:44px}
+.hide{display:none!important}
+.note{font-size:12px;color:var(--mu);line-height:1.5}
+input[type=range]{width:100%;accent-color:var(--ac)}
+</style></head><body>
+<div class="top">
+<svg class="logo" viewBox="0 0 100 100"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7c4dff"/><stop offset="1" stop-color="#00b7ff"/></linearGradient></defs><circle cx="50" cy="50" r="48" fill="url(#g)"/><circle cx="50" cy="50" r="40" fill="none" stroke="#fff" stroke-opacity=".6" stroke-width="2"/><path d="M62 30c-4-5-24-6-24 6 0 14 26 6 26 22 0 12-22 11-27 3" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round"/><path d="M40 78l22-14v14z" fill="#fff" opacity=".85"/></svg>
+<span class="brand">SLAIVP</span><span class="tag">සිංහල · English · +9</span>
+</div>
+<main><div id="empty" class="empty"><svg class="logo" viewBox="0 0 100 100"><circle cx="50" cy="50" r="48" fill="url(#g)"/><path d="M62 30c-4-5-24-6-24 6 0 14 26 6 26 22 0 12-22 11-27 3" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round"/><path d="M40 78l22-14v14z" fill="#fff" opacity=".85"/></svg><h2>ඔබේ කතාව වීඩියෝවක් කරමු</h2><div>📎 මගින් චරිත පින්තූර එක් කරන්න, පහළ කොටුවේ කතාව ලියා ➤ ඔබන්න.</div></div>
+<div class="grid" id="grid"></div></main>
+
+<div class="bar">
+<div class="chips" id="chips"></div><div id="st"></div>
+<textarea id="pt" rows="2" placeholder="කතාව හෝ සංවාදය ලියන්න… (නම: කතාව ආකාරයෙන් ලිව්වොත් කෙලින්ම භාවිතා වේ)"></textarea>
+<div class="row"><button class="ic" id="att" title="පින්තූර">📎</button>
+<div class="seg2"><button id="mv" class="on">🎬 වීඩියෝ</button><button id="mi">🖼 රූපය</button></div>
+<button class="ic" id="cfgb" title="සැකසුම්">⚙</button><button class="go" id="go">➤</button></div>
+<input type="file" id="files" accept="image/*" multiple class="hide"></div>
+
+<div class="sheet" id="sheet"><div class="in" id="sin"></div></div>
+
+<script>
+const $=id=>document.getElementById(id);
+const el=(t,p={},...k)=>{const e=document.createElement(t);Object.assign(e,p);k.forEach(c=>e.append(c));return e};
+const LANGS=[['si-LK','සිංහල'],['en-US','English'],['ta-IN','தமிழ்'],['hi-IN','हिन्दी'],['ja-JP','日本語'],['zh-CN','中文'],['ko-KR','한국어'],['ar-SA','العربية'],['fr-FR','Français'],['de-DE','Deutsch'],['es-ES','Español']];
+const COLORS=['#7c4dff','#00a9f4','#e91e63','#ff9800','#2e9d57','#9c27b0','#ef5350','#26a69a'];
+const THEMES=[['#2b1670','#5b2fd1'],['#06324f','#0b7fc4'],['#5a0f2b','#c2185b'],['#0a0a0f','#25252f']];
+const cfg={lang:'si-LK',ratio:'9:16',q:'720',fps:'30',dur:'',lay:'grid',anim:'talk',theme:'0',rate:'1',pause:'0.6',subs:'1',vw:'720',vh:'1280',iratio:'1:1',iq:'1024',iw:'1024',ih:'1024',istyle:'flat vector cartoon',ikind:'char'};
+let mode='v',chars=[],lines=[],voices=[],audioEl=null,uid=0,cancel=false,busy=false,lastImg=null;
+const fmt=s=>{s=Math.round(s);return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
+const toast=t=>$('st').textContent=t;
+const wait=ms=>new Promise(r=>setTimeout(r,ms));
+
+/* voices */
+function loadVoices(){voices=window.speechSynthesis?speechSynthesis.getVoices():[]}
+if(window.speechSynthesis){loadVoices();speechSynthesis.onvoiceschanged=()=>{loadVoices();if($('sheet').classList.contains('on'))renderSheet()}}
+function vopts(){const p=cfg.lang.slice(0,2),m=voices.filter(v=>v.lang.toLowerCase().startsWith(p));return m.length?m:voices}
+
+/* characters */
+function addFiles(fs){[...fs].forEach(f=>{const url=URL.createObjectURL(f),im=new Image();im.onload=()=>{chars.push({id:++uid,name:f.name.replace(/\.[^.]+$/,'').slice(0,16)||'චරිතය '+(chars.length+1),img:im,url,vi:'',tone:chars.length%2?'1.15':'0.85'});renderChips()};im.src=url})}
+$('att').onclick=()=>$('files').click();
+$('files').onchange=e=>{addFiles(e.target.files);e.target.value=''};
+function renderChips(){const c=$('chips');c.innerHTML='';chars.forEach((ch,i)=>{const x=el('button',{textContent:'✕'});x.onclick=()=>{chars.splice(i,1);renderChips()};c.append(el('div',{className:'chip'},el('img',{src:ch.url}),x,el('span',{textContent:ch.name})))});if($('sheet').classList.contains('on'))renderSheet()}
+
+/* mode */
+function setMode(m){mode=m;$('mv').classList.toggle('on',m==='v');$('mi').classList.toggle('on',m==='i');$('pt').placeholder=m==='v'?'කතාව හෝ සංවාදය ලියන්න… (නම: කතාව ආකාරයෙන් ලිව්වොත් කෙලින්ම භාවිතා වේ)':'රූපය විස්තර කරන්න… උදා: සිනහමුසු ගොවි මහත්තයෙක්, කාටූන් විලාසයෙන්'}
+$('mv').onclick=()=>setMode('v');$('mi').onclick=()=>setMode('i');
+
+/* settings sheet */
+const SEL={lang:LANGS,ratio:[['9:16','9:16 ෆෝන්/Reels'],['16:9','16:9 YouTube'],['1:1','1:1 Square'],['4:5','4:5 Instagram'],['21:9','21:9 Cinema'],['c','අභිරුචි']],q:[['480','480p'],['720','720p HD'],['1080','1080p Full HD']],fps:[['24','24 fps'],['30','30 fps'],['60','60 fps']],lay:[['grid','සියලු චරිත'],['focus','කතා කරන්නා විශාලව']],anim:[['talk','කතා කරන ගතිය'],['zoom','Zoom'],['soft','මෘදු']],theme:[['0','දම්'],['1','නිල්'],['2','රතු'],['3','කළු']],subs:[['1','පෙන්වන්න'],['0','නැත']],
+ iratio:[['1:1','1:1'],['9:16','9:16'],['16:9','16:9'],['4:5','4:5'],['3:2','3:2'],['c','අභිරුචි']],iq:[['512','512 px'],['1024','1024 px'],['2048','2048 px']],istyle:[['flat vector cartoon','කාටූන්'],['realistic detailed digital painting','යථාර්ථවාදී'],['anime','ඇනිමෙ'],['minimal flat icon','සරල'],['watercolor','වතුර තීන්ත']],ikind:[['char','චරිත රූපය'],['scene','දසුන']]};
+function fld(k,lab){const w=el('div'),s=el('select');SEL[k].forEach(o=>s.append(el('option',{value:o[0],textContent:o[1]})));s.value=cfg[k];s.onchange=()=>{cfg[k]=s.value;if(k==='ratio'||k==='iratio')renderSheet()};w.append(el('label',{textContent:lab}),s);return w}
+function num(k,lab,ph){const w=el('div'),i=el('input',{type:'number',value:cfg[k],placeholder:ph||''});i.oninput=()=>cfg[k]=i.value;w.append(el('label',{textContent:lab}),i);return w}
+function renderSheet(){const s=$('sin');s.innerHTML='';const cl=el('button',{className:'b s',textContent:'✕'});cl.onclick=()=>$('sheet').classList.remove('on');
+ s.append(el('div',{className:'hd'},el('b',{textContent:mode==='v'?'🎬 වීඩියෝ සැකසුම්':'🖼 රූප සැකසුම්'}),cl));
+ const f=el('div',{className:'f'});
+ if(mode==='v'){f.append(fld('lang','භාෂාව'),fld('ratio','වීඩියෝ ප්‍රමාණය'),fld('q','ගුණාත්මකභාවය'),fld('fps','FPS'));if(cfg.ratio==='c')f.append(num('vw','පළල px'),num('vh','උස px'));f.append(num('dur','මුළු කාලය (තත්පර)','ස්වයංක්‍රීය'),fld('lay','පිරිසැලසුම'),fld('anim','ඇනිමේෂන්'),fld('theme','තේමාව'),fld('subs','උපසිරැසි'))}
+ else{f.append(fld('istyle','විලාසය'),fld('ikind','වර්ගය'),fld('iratio','රූප ප්‍රමාණය'),fld('iq','ගුණාත්මකභාවය (දිගම පැත්ත)'));if(cfg.iratio==='c')f.append(num('iw','පළල px'),num('ih','උස px'))}
+ s.append(f);
+ if(mode==='v'){
+  const r1=el('input',{type:'range',min:.6,max:1.5,step:.1,value:cfg.rate}),r2=el('input',{type:'range',min:0,max:3,step:.2,value:cfg.pause}),a=el('b',{textContent:cfg.rate}),b=el('b',{textContent:cfg.pause});
+  r1.oninput=()=>{cfg.rate=r1.value;a.textContent=r1.value};r2.oninput=()=>{cfg.pause=r2.value;b.textContent=r2.value};
+  s.append(el('h3',{textContent:'වේගය සහ විරාමය'}),el('label',{className:'note'},'කතා වේගය: ',a),r1,el('label',{className:'note'},'පේළි අතර විරාමය (තත්පර): ',b),r2);
+  const au=el('input',{type:'file',accept:'audio/*'});au.onchange=()=>{const f=au.files[0];if(!f){audioEl=null;return}audioEl=new Audio(URL.createObjectURL(f))};
+  s.append(el('h3',{textContent:'හඬ ගොනුවක් (වීඩියෝවටම එකතු වේ)'}),au);
+  s.append(el('h3',{textContent:'චරිත'}));
+  if(!chars.length)s.append(el('p',{className:'note',textContent:'📎 මගින් පින්තූර එක් කරන්න (ඕනෑම ගණනක්).'}));
+  chars.forEach((c,i)=>{const nm=el('input',{type:'text',value:c.name});nm.oninput=()=>{c.name=nm.value;renderChips2()};
+   const vs=el('select');vopts().forEach(v=>vs.append(el('option',{value:v.voiceURI,textContent:v.name})));if(!vs.options.length)vs.append(el('option',{value:'',textContent:'ස්වයංක්‍රීය හඬ'}));
+   if(c.vi&&[...vs.options].some(o=>o.value===c.vi))vs.value=c.vi;else{c.vi=vs.options[i%vs.options.length].value;vs.value=c.vi}vs.onchange=()=>c.vi=vs.value;
+   const tn=el('select');[['0.85','පිරිමි ස්වරය'],['1.15','ගැහැණු ස්වරය'],['1.45','ළමා ස්වරය'],['1','සාමාන්‍ය']].forEach(o=>tn.append(el('option',{value:o[0],textContent:o[1]})));tn.value=c.tone;tn.onchange=()=>c.tone=tn.value;
+   s.append(el('div',{className:'chr'},el('img',{src:c.url}),el('div',{className:'g'},nm,vs,tn)))});
+  const vn=voices.some(v=>v.lang.toLowerCase().startsWith(cfg.lang.slice(0,2)));
+  s.append(el('p',{className:'note',textContent:vn?'මෙම භාෂාවට හඬ හමුවුණා ✓':'මෙම භාෂාවට හඬක් ඔබේ උපාංගයේ නැත. Settings → Text-to-speech හි භාෂාව (Google) ස්ථාපනය කරන්න, නැතහොත් හඬ ගොනුවක් උඩුගත කරන්න.'}));
+  s.append(el('h3',{textContent:'සංවාද පේළි (අවශ්‍ය නම් සංස්කරණය කරන්න)'}));
+  lines.forEach((l,i)=>{const sel=el('select');chars.forEach(c=>sel.append(el('option',{value:c.id,textContent:c.name})));sel.value=l.cid;sel.onchange=()=>l.cid=+sel.value;const t=el('textarea',{value:l.text});t.oninput=()=>l.text=t.value;const x=el('button',{className:'b s',textContent:'✕'});x.onclick=()=>{lines.splice(i,1);renderSheet()};s.append(el('div',{className:'ln'},sel,t,x))});
+  const ad=el('button',{className:'b s',textContent:'+ පේළියක්'});ad.onclick=()=>{lines.push({cid:chars[0]?.id||0,text:''});renderSheet()};
+  const P=plan(lines);s.append(ad,el('p',{className:'note',textContent:P.ls.length?'මුළු කාලය ≈ '+fmt(P.total)+' · පේළි '+P.ls.length+' (ප්‍රාථමික ගණනය)':'පේළි නැත. ඉහළ කොටුවේ කතාව ලියූ විට AI සංවාදය සාදයි.'}))}
+ s.append(el('p',{className:'note',textContent:'සටහන: මුහුණේ ඇත්ත lip-sync නොමැත; කතා කරන චරිතය ඇනිමේට් වේ. බ්‍රවුසර හඬ ගොනුවට පටිගත නොවේ.'}))}
+function renderChips2(){const c=$('chips');[...c.children].forEach((d,i)=>{d.querySelector('span').textContent=chars[i]?.name||''})}
+$('cfgb').onclick=()=>{renderSheet();$('sheet').classList.add('on')};
+$('sheet').onclick=e=>{if(e.target===$('sheet'))$('sheet').classList.remove('on')};
+
+/* sizes */
+function dims(){const v=mode==='v',r=v?cfg.ratio:cfg.iratio;if(r==='c')return v?[+cfg.vw||720,+cfg.vh||1280].map(x=>Math.min(4096,Math.max(64,Math.round(x/2)*2))):[+cfg.iw||1024,+cfg.ih||1024].map(x=>Math.min(4096,Math.max(64,Math.round(x/2)*2)));
+ const[a,b]=r.split(':').map(Number),q=+(v?cfg.q:cfg.iq);let w,h;
+ if(v){if(a>=b){h=q;w=h*a/b}else{w=q;h=w*b/a}}else{if(a>=b){w=q;h=q*b/a}else{h=q;w=q*a/b}}
+ return[Math.round(w/2)*2,Math.round(h/2)*2]}
+
+/* plan */
+function plan(ls){ls=ls.filter(l=>l.text.trim()&&chars.some(c=>c.id===l.cid));const p=+cfg.pause,gaps=p*Math.max(0,ls.length-1),rate=+cfg.rate;
+ let d=ls.map(l=>Math.max(1.5,l.text.trim().length/13/rate)),sum=d.reduce((a,b)=>a+b,0);
+ const man=parseFloat(cfg.dur),aud=audioEl&&isFinite(audioEl.duration)?audioEl.duration:0,target=aud||(man>0?man:0);
+ if(target&&ls.length){const k=(target-gaps)/sum;if(k>0){d=d.map(x=>x*k);sum=target-gaps}}
+ let t=0;return{ls,d,p,total:sum+gaps,starts:d.map(x=>{const s=t;t+=x+p;return s})}}
+
+/* dialogue building */
+async function getSample(){try{return window.claude?await window.claude.use('sample'):null}catch(e){return null}}
+async function buildLines(prompt){
+ if(!prompt){return lines.filter(l=>l.text.trim())}
+ const direct=[];prompt.split(/\n+/).forEach(row=>{const m=row.match(/^\s*(.{1,24}?)\s*[:：]\s*(.+)$/);if(m){const c=chars.find(c=>c.name.trim().toLowerCase()===m[1].trim().toLowerCase());if(c)direct.push({cid:c.id,text:m[2].trim()})}});
+ if(direct.length)return direct;
+ const s=await getSample();
+ if(s){try{const secs=parseFloat(cfg.dur)||30,ln=LANGS.find(l=>l[0]===cfg.lang)[1];
+  const r=await s.json('You write dialogue for a short video. Write ONLY in '+ln+' (correct natural spelling; Sinhala must be proper Unicode Sinhala, natural spoken style). Characters (use exactly these names as speaker): '+JSON.stringify(chars.map(c=>c.name))+'. Topic: '+prompt+'. Total spoken text about '+(secs*13)+' characters so it lasts roughly '+secs+' seconds. Every character should speak. Return ONLY a JSON array like [{"speaker":"name","text":"line"}] with no markdown.');
+  const arr=Array.isArray(r)?r:(r.lines||r.dialogue||[]);
+  const out=arr.filter(x=>x&&x.text).map((x,i)=>({cid:(chars.find(c=>c.name===x.speaker)||chars[i%chars.length]).id,text:String(x.text)}));if(out.length)return out}catch(e){toast('AI සංවාදය අසාර්ථකයි, ඔබේ අකුරු කෙලින්ම භාවිතා කරනවා.')}}
+ return prompt.split(/(?<=[.!?।])\s+|\n+/).filter(x=>x.trim()).map((t,i)=>({cid:chars[i%chars.length].id,text:t.trim()}))}
+
+/* drawing */
+function cover(x,img,rx,ry,rw,rh,sc){const r=Math.max(rw/img.width,rh/img.height)*sc,iw=img.width*r,ih=img.height*r;x.drawImage(img,rx+(rw-iw)/2,ry+(rh-ih)/2,iw,ih)}
+function layout(n,W,H,S,act){const m=W*.025,gap=m*.6,sh=S.subs?H*.17:0,A={x:m,y:m,w:W-2*m,h:H-2*m-sh};
+ if(S.lay==='focus'&&n>1){const a=act>=0?act:0,bh=A.h*.72,th=A.h-bh-gap,o=[...Array(n).keys()].filter(i=>i!==a),tw=Math.min(th*1.1,(A.w-gap*(o.length-1))/o.length),R=[];R[a]=[A.x,A.y,A.w,bh];const tot=tw*o.length+gap*(o.length-1);o.forEach((k,j)=>R[k]=[A.x+(A.w-tot)/2+j*(tw+gap),A.y+bh+gap,tw,th]);return R}
+ const cols=Math.max(1,Math.min(n,Math.round(Math.sqrt(n*A.w/A.h)))),rows=Math.ceil(n/cols),cw=(A.w-gap*(cols-1))/cols,ch=(A.h-gap*(rows-1))/rows;
+ return[...Array(n).keys()].map(i=>{const r=Math.floor(i/cols),c=i%cols,inRow=Math.min(cols,n-r*cols),off=(cols-inRow)*(cw+gap)/2;return[A.x+off+c*(cw+gap),A.y+r*(ch+gap),cw,ch]})}
+function drawFrame(cv,st,S){const x=cv.getContext('2d'),W=cv.width,H=cv.height,t=performance.now()/1000,th=THEMES[S.theme],n=S.chars.length,u=Math.min(W,H)/540;
+ const g=x.createLinearGradient(0,0,W,H);g.addColorStop(0,th[0]);g.addColorStop(1,th[1]);x.fillStyle=g;x.fillRect(0,0,W,H);
+ const R=layout(n,W,H,S,st.active);
+ S.chars.forEach((c,i)=>{const[rx,ry,rw,rh]=R[i],act=st.active===i,rad=24*u;x.save();x.beginPath();x.roundRect(rx,ry,rw,rh,rad);x.clip();
+  const amp=act?(.5+.5*Math.sin(t*14))*(.5+.5*Math.sin(t*5.3)):0;let sc=1.04+.012*Math.sin(t*1.2+i);if(act)sc+=S.anim==='talk'?amp*.05:S.anim==='zoom'?.05+amp*.02:amp*.015;
+  cover(x,c.img,rx,ry,rw,rh,sc);if(!act&&st.active>=0){x.fillStyle='rgba(0,0,0,.32)';x.fillRect(rx,ry,rw,rh)}x.restore();
+  x.lineWidth=(act?6:2)*u;x.strokeStyle=act?'#fff':'rgba(255,255,255,.4)';x.beginPath();x.roundRect(rx,ry,rw,rh,rad);x.stroke();
+  if(act)for(let k=0;k<5;k++){const bh=(8+22*Math.abs(Math.sin(t*9+k*1.3)))*u;x.fillStyle='rgba(255,255,255,.92)';x.fillRect(rx+rw/2-30*u+k*13*u,ry+rh-14*u-bh,8*u,bh)}
+  const fs=Math.max(11,15*u);x.font=fs+'px "Noto Sans Sinhala",sans-serif';x.textAlign='left';const tw=x.measureText(c.name).width+20*u;x.fillStyle='rgba(0,0,0,.58)';x.beginPath();x.roundRect(rx+8*u,ry+8*u,tw,fs*1.9,fs);x.fill();x.fillStyle='#fff';x.fillText(c.name,rx+18*u,ry+8*u+fs*1.3)});
+ if(S.subs&&st.text){const fs=Math.round(Math.min(W,H)*.045);x.font='600 '+fs+'px "Noto Sans Sinhala","Iskoola Pota",sans-serif';x.textAlign='center';
+  const mw=W*.9,ws=st.text.split(' '),rows=[];let cur='';ws.forEach(w=>{const tt=cur?cur+' '+w:w;if(x.measureText(tt).width>mw&&cur){rows.push(cur);cur=w}else cur=tt});rows.push(cur);
+  const lh=fs*1.45,by=H-W*.02-rows.length*lh;x.fillStyle='rgba(0,0,0,.62)';x.beginPath();x.roundRect(W*.03,by-8,W*.94,rows.length*lh+16,16);x.fill();x.fillStyle='#fff';rows.forEach((r,k)=>x.fillText(r,W/2,by+lh*(k+.8)))}
+ x.font='bold '+Math.max(11,13*u)+'px sans-serif';x.textAlign='right';x.fillStyle='rgba(255,255,255,.65)';x.fillText('SLAIVP',W-10*u,H-6*u)}
+
+/* save */
+async function saveBlob(name,blob){try{const d=window.claude?await window.claude.use('downloads'):null;if(d){await d.save({filename:name,data:blob});return}}catch(e){if(e&&e.code==='declined')return}
+ const a=el('a',{href:URL.createObjectURL(blob),download:name});document.body.append(a);a.click();a.remove()}
+
+/* clip cards */
+function newCard(prompt){$('empty').classList.add('hide');const m=el('div',{className:'m'}),pb=el('i'),inf=el('div',{className:'i'},el('p',{className:'p',textContent:prompt||'—'}),el('div',{className:'pb'},pb)),c=el('div',{className:'clip'},m,inf);$('grid').prepend(c);c.scrollIntoView({behavior:'smooth',block:'nearest'});return{c,m,inf,pb}}
+function speak(text,c,max,S){return new Promise(res=>{if(!window.speechSynthesis){res();return}const u=new SpeechSynthesisUtterance(text),v=voices.find(v=>v.voiceURI===c.vi);u.lang=v?v.lang:S.lang;if(v)u.voice=v;u.rate=S.rate;u.pitch=+c.tone;let d=false;const f=()=>{if(!d){d=true;res()}};u.onend=f;u.onerror=f;setTimeout(f,max*1000);speechSynthesis.speak(u)})}
+function setBusy(b){busy=b;$('go').disabled=b;$('go').textContent=b?'■':'➤';$('go').disabled=false}
+$('go').onclick=()=>{if(busy){cancel=true;window.speechSynthesis&&speechSynthesis.cancel();audioEl&&audioEl.pause();return}mode==='v'?genVideo():genImage()};
+
+async function genVideo(){
+ const prompt=$('pt').value.trim();
+ if(!chars.length){toast('පළමුව 📎 මගින් චරිත පින්තූර එක් කරන්න.');return}
+ if(!window.MediaRecorder){toast('මෙම බ්‍රවුසරය වීඩියෝ පටිගත කිරීමට සහය නොදක්වයි. Chrome භාවිතා කරන්න.');return}
+ setBusy(true);cancel=false;toast('සංවාදය සකසමින්…');
+ const ls=await buildLines(prompt);lines=ls.map(l=>({...l}));const P=plan(ls);
+ if(!P.ls.length){toast('කතාව හෝ සංවාද පේළි ලියන්න.');setBusy(false);return}
+ const S={chars:chars.map(c=>({...c})),theme:+cfg.theme,anim:cfg.anim,lay:cfg.lay,subs:cfg.subs==='1',lang:cfg.lang,rate:+cfg.rate},[w,h]=dims(),cv=el('canvas',{width:w,height:h}),card=newCard(prompt);card.m.append(cv);
+ const stream=cv.captureStream(+cfg.fps);let actx=null;
+ if(audioEl){try{actx=new(window.AudioContext||window.webkitAudioContext)();const src=actx.createMediaElementSource(audioEl),dst=actx.createMediaStreamDestination();src.connect(dst);src.connect(actx.destination);dst.stream.getAudioTracks().forEach(t=>stream.addTrack(t))}catch(e){}}
+ const mt=['video/mp4','video/webm;codecs=vp9,opus','video/webm'].find(m=>MediaRecorder.isTypeSupported(m))||'';
+ const rec=new MediaRecorder(stream,mt?{mimeType:mt,videoBitsPerSecond:Math.round(w*h*4)}:{}),chunks=[];rec.ondataavailable=e=>e.data.size&&chunks.push(e.data);
+ const st={active:-1,text:''};let raf;const loop=()=>{drawFrame(cv,st,S);raf=requestAnimationFrame(loop)};loop();
+ const t0=performance.now(),bar=setInterval(()=>{card.pb.style.width=Math.min(100,(performance.now()-t0)/1000/P.total*100)+'%'},200);
+ rec.start();await wait(400);if(audioEl){audioEl.currentTime=0;audioEl.play().catch(()=>{})}
+ for(let i=0;i<P.ls.length&&!cancel;i++){const l=P.ls[i],c=S.chars.find(c=>c.id===l.cid),ts=performance.now();st.active=S.chars.indexOf(c);st.text=l.text;toast('🎬 පේළිය '+(i+1)+' / '+P.ls.length+' · '+fmt((ts-t0)/1000)+' / '+fmt(P.total));
+  if(audioEl)await wait(P.d[i]*1000);else{await speak(l.text,c,P.d[i]*1.8+3,S);const rest=P.d[i]*1000-(performance.now()-ts);if(rest>0&&cfg.dur)await wait(rest)}
+  st.active=-1;if(i<P.ls.length-1)await wait(P.p*1000)}
+ st.text='';await wait(500);const done=new Promise(r=>rec.onstop=r);rec.stop();await done;
+ cancelAnimationFrame(raf);clearInterval(bar);audioEl&&audioEl.pause();if(actx)try{actx.close()}catch(e){}
+ const type=rec.mimeType||'video/webm',ext=type.includes('mp4')?'mp4':'webm',blob=new Blob(chunks,{type}),url=URL.createObjectURL(blob);
+ card.m.innerHTML='';card.m.append(el('video',{controls:true,playsInline:true,src:url}));
+ const tl=el('div',{className:'tl'}),mk=el('div',{className:'mk'});P.ls.forEach((l,i)=>{const c=S.chars.find(c=>c.id===l.cid),k=S.chars.indexOf(c),wd=(P.d[i]/P.total*100)+'%';tl.append(el('div',{className:'seg',textContent:c.name,style:'width:'+wd+';background:'+COLORS[k%COLORS.length]}));mk.append(el('span',{textContent:fmt(P.starts[i]),style:'width:'+wd}))});
+ const dl=el('button',{className:'b',textContent:'⬇ බාගන්න .'+ext});dl.onclick=()=>saveBlob('slaivp-video.'+ext,blob);
+ card.inf.querySelector('.pb').replaceWith(tl);card.inf.append(mk,el('div',{className:'acts'},dl));card.inf.querySelector('.p').textContent+=' · '+w+'×'+h+' · '+fmt((performance.now()-t0)/1000);
+ toast(cancel?'නවත්වන ලදී.':'සූදානම් ✓');setBusy(false)}
+
+async function genImage(){
+ const p=$('pt').value.trim();if(!p){toast('රූපය විස්තර කරන්න.');return}
+ const s=await getSample();if(!s){toast('AI රූප සේවාව මෙම බැලීමේදී ලබාගත නොහැක.');return}
+ const[w,h]=dims();setBusy(true);toast('🖼 රූපය සාදමින්…');const card=newCard(p);
+ try{const r=await s('Create ONE standalone SVG illustration. Use viewBox="0 0 '+w+' '+h+'" exactly. Style: '+cfg.istyle+'. '+(cfg.ikind==='char'?'A single character, head and shoulders portrait, face centered, full colored background. ':'A full scene with background, no empty areas. ')+'Rich colors, gradients, shading, professional quality. No text, no scripts, no external images. Subject: '+p+'. Return ONLY the SVG code, no explanation, no markdown.');
+  const m=r.text.match(/<svg[\s\S]*<\/svg>/i);if(!m)throw new Error('SVG ලැබුණේ නැත');
+  const svg=m[0].replace(/<script[\s\S]*?<\/script>/gi,'').replace(/<svg\b[^>]*>/i,t=>{t=t.replace(/\s(width|height)="[^"]*"/g,'');if(!/xmlns=/.test(t))t=t.replace('<svg','<svg xmlns="http://www.w3.org/2000/svg"');return t.replace('<svg','<svg width="'+w+'" height="'+h+'"')});
+  const im=new Image();await new Promise((ok,no)=>{im.onload=ok;im.onerror=()=>no(new Error('SVG කියවිය නොහැක'));im.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg)});
+  const c=el('canvas',{width:w,height:h});c.getContext('2d').drawImage(im,0,0,w,h);const url=c.toDataURL('image/png');
+  card.m.append(el('img',{src:url}));card.inf.querySelector('.pb').remove();card.inf.querySelector('.p').textContent+=' · '+w+'×'+h;
+  const dl=el('button',{className:'b',textContent:'⬇ PNG'}),us=el('button',{className:'b s',textContent:'+ චරිතයක් ලෙස'});
+  dl.onclick=()=>c.toBlob(b=>saveBlob('slaivp-image.png',b),'image/png');
+  us.onclick=()=>{const i2=new Image();i2.onload=()=>{chars.push({id:++uid,name:'චරිතය '+(chars.length+1),img:i2,url,vi:'',tone:'1'});renderChips();toast('චරිතයක් ලෙස එක් කළා ✓ (🎬 වීඩියෝ වෙත මාරු වන්න)')};i2.src=url};
+  card.inf.append(el('div',{className:'acts'},dl,us));toast('සූදානම් ✓')}
+ catch(e){card.c.remove();toast('අසාර්ථකයි: '+(e.message||e.code||'නැවත උත්සාහ කරන්න'))}
+ setBusy(false)}
+</script></body></html>
